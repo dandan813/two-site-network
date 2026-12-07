@@ -1,10 +1,12 @@
 # Two-Site Network: Subnetting, VLANs, OSPF & DHCP (Cisco Packet Tracer)
 
-A two-router network connecting three subnets, built in Cisco Packet Tracer. It started as a simple lab using static routes; however I rebuilt it from scratch with VLANs, router-on-a-stick inter-VLAN routing, OSPF dynamic routing and DHCP.
+A two-router network connecting three subnets, built in Cisco Packet Tracer. It started as a class lab using static routes; I rebuilt it from scratch with VLANs, router-on-a-stick inter-VLAN routing, OSPF dynamic routing and DHCP.
+
+**Skills:** IPv4 subnetting/VLSM · VLANs & 802.1Q trunking · Router-on-a-stick · OSPF · DHCP · Cisco IOS CLI · Troubleshooting
 
 ## Topology
 
-![Topology](screenshots/topology.png)
+![Network topology](networking%20project%20screenshots/network-topology.png)
 
 ## Addressing plan
 
@@ -40,39 +42,39 @@ A two-router network connecting three subnets, built in Cisco Packet Tracer. It 
 
 Ports Fa0/1–2 are in VLAN 10 and Fa0/3–4 in VLAN 20 (`show vlan brief`). G0/1 trunks both VLANs to R2 (`show interfaces trunk`).
 
-![VLANs](screenshots/vlans.png)
+![VLANs](networking%20project%20screenshots/vlan-brief.png)
 
-![Trunk](screenshots/trunk.png)
+![Trunk](networking%20project%20screenshots/trunk.png)
 
 ### Router-on-a-stick
 
 R2's subinterfaces `G0/0.10` and `G0/0.20` are up with their gateway addresses (`show ip interface brief`).
 
-![R2 interfaces](screenshots/r2-interfaces.png)
+![R2 interfaces](networking%20project%20screenshots/interfaces.png)
 
 ### OSPF
 
 R1 and R2 form a FULL adjacency (`show ip ospf neighbor`), and R1 learns both WRM2 subnets through OSPF, shown as routes marked **O** (`show ip route`).
 
-![OSPF neighbor](screenshots/ospf-neighbor.png)
+![OSPF neighbor](networking%20project%20screenshots/ospf-neighbor.png)
 
-![Routing table](screenshots/routing-table.png)
+![Routing table](networking%20project%20screenshots/routing-cable.png)
 
 ### DHCP
 
 PCs receive their address, mask and gateway automatically (`ipconfig`), and the router shows the leases it handed out (`show ip dhcp binding`).
 
-![PC address from DHCP](screenshots/dhcp-pc.png)
+![PC address from DHCP](networking%20project%20screenshots/dhcp-pc.png)
 
-![DHCP bindings](screenshots/dhcp-bindings.png)
+![DHCP bindings](networking%20project%20screenshots/dhcp-bindings.png)
 
 ### End-to-end connectivity
 
 Pings from WRM1 reach both VLANs. TTL=126 shows the packets crossed two routers, and `tracert` shows the path R1 → R2 → PC.
 
-![Ping](screenshots/ping.png)
+![Ping](networking%20project%20screenshots/ping.png)
 
-![Traceroute](screenshots/traceroute.png)
+![Traceroute](networking%20project%20screenshots/tracert.png)
 
 ## Problems I solved
 
