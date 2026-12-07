@@ -2,8 +2,6 @@
 
 A two-router network connecting three subnets, built in Cisco Packet Tracer. It started as a class lab using static routes; I rebuilt it from scratch with VLANs, router-on-a-stick inter-VLAN routing, OSPF dynamic routing and DHCP.
 
-**Skills:** IPv4 subnetting/VLSM · VLANs & 802.1Q trunking · Router-on-a-stick · OSPF · DHCP · Cisco IOS CLI · Troubleshooting
-
 ## Topology
 
 ![Network topology](networking%20project%20screenshots/network-topology.png)
